@@ -1,0 +1,55 @@
+@startuml Order_Class_Diagram
+
+enum ORDER_STATUS {
+    WAITING
+    PREPPING
+    COOKING
+    DONE
+    SERVED
+}
+
+enum ORDER_DURATION {
+    SHORT
+    MEDIUM
+    LONG
+}
+
+class Order {
+    + id: Integer
+    + status : ORDER_STATUS
+    + duration: ORDER_DURATION
+}
+Order --> "0..*" Meal
+
+enum MEAL_STATUS {
+    WAITING
+    JUST_SERVED
+    EATING
+    DONE
+}
+
+class Meal {
+    + id: Integer
+    + status: MEAL_STATUS
+    + cost: Double
+    + food: Food
+    + drink: Drink
+}
+Meal --> "0..1" Food
+Meal --> "0..1" Drink
+
+abstract class Food {
+    + cost: Double
+}
+Food <|-- Entree: <<extends>>
+Food <|-- Dessert: <<extends>>
+
+class Entree {}
+class Dessert {}
+
+class Drink {
+    + cost: Double
+}
+
+
+@enduml
