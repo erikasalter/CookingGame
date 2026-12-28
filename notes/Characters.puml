@@ -1,0 +1,54 @@
+@startuml CharactersClassDiagram
+
+abstract class Character {}
+Character <|-- Employee: <<extends>>
+Character <|-- Customer: <<extends>>
+Character <|-- Player: <<extends>>
+
+
+interface NPCMoveTask {
+    - nextAiMove()
+}
+NPCMoveTask <|.. Customer: <<implements>>
+NPCMoveTask <|.. Employee: <<implements>>
+
+abstract class Employee {
+    + skills: Map<Skill, Integer>
+}
+Employee <|-- Host: <<extends>>
+Employee <|-- Waiter: <<extends>>
+Employee <|-- Chef: <<extends>>
+Employee <|-- Manager: <<extends>>
+Employee <|-- Janitor: <<extends>>
+
+ enum DURATION {
+    SHORT
+    MEDIUM
+    LONG
+}
+enum STATUS {
+    WAITING
+    PREPPING
+    COOKING
+    DONE
+    SERVED
+}
+
+abstract class Order {
+    + status : STATUS
+    + duration: DURATION
+}
+
+Order <|-- Drink: <<extends>>
+Order <|-- Meal: <<extends>>
+Order <|-- Dessert: <<extends>>
+
+class Chef {
+    + PrepareFood() : Order
+    + UseWashroom()
+    - working : boolean
+}
+
+
+
+@enduml
