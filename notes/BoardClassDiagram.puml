@@ -1,0 +1,80 @@
+@startuml Board_Class_Diagram
+
+class Order {}
+
+class Board {}
+Board -- "16..3600" Square
+
+class Square {}
+Square -- "0..*" Object
+
+class Object {}
+interface Placeable {}
+
+interface Decor{}
+interface Seating {
+    + occupy(): void
+    + leave(): void
+}
+interface Displays {
+    + place(object: Placeable): void
+    + remove(object: Placeable): void
+}
+interface Appliances {
+    + useForTime(time: Time): void
+}
+
+class Table {
+    + placeSettings: Map<PlaceSetting, >
+}
+Object  <|-- Table: <<extends>>
+Displays <|.. Table: <<implements>>
+Table -- "0..*" PlaceSetting
+
+class PlaceSetting {}
+Object <|-- PlaceSetting:  <<extends>>
+Displays <|.. PlaceSetting: <<implements>>
+Decor <|.. PlaceSetting: <<implements>>
+
+class Chair {}
+Object <|-- Chair: <<extends>>
+Seating <|.. Chair: <<implements>>
+
+class CookingStation {
+    + prepareOrder(order: Order): void
+}
+CookingStation .. Order
+Object <|-- CookingStation: <<extends>>
+Appliances <|.. CookingStation: <<implements>>
+
+class Bar {
+    + prepareOrder(order: Order): void
+}
+Bar .. Order
+Object <|-- Bar: <<extends>>
+Appliances <|.. Bar: <<implements>>
+
+Enum MealStatus {
+    JUST_STARTED
+    MID_WAY
+    DONE
+}
+
+class Meal {
+    + status: STATUS
+}
+Object <|-- Meal: <<extends>>
+Placeable <|.. Meal: <<implements>>
+
+class Food {}
+Meal <|-- Food: <<extends>>
+
+class Drink {}
+Meal <|-- Drink: <<extends>>
+
+class Dessert {}
+Meal <|-- Dessert: <<extends>>
+
+
+
+@enduml
