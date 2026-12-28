@@ -1,0 +1,29 @@
+@startuml CharactersClassDiagram
+
+abstract class Character {}
+Character <|-- Employee: <<extends>>
+Character <|-- Customer: <<extends>>
+Character <|-- Player: <<extends>>
+
+
+interface NPCMoveTask {
+    - nextAiMove()
+}
+NPCMoveTask <|.. Customer: <<implements>>
+NPCMoveTask <|.. Employee: <<implements>>
+
+abstract class Employee {
+    + skills: Map<Skill, Integer>
+}
+Employee <|-- Host: <<extends>>
+Employee <|-- Waiter: <<extends>>
+Employee <|-- Chef: <<extends>>
+Employee <|-- Manager: <<extends>>
+Employee <|-- Janitor: <<extends>>
+
+
+abstract class Chef {}
+
+
+
+@enduml
