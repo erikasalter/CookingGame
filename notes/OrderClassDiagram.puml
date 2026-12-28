@@ -1,0 +1,9 @@
+@startuml Order_Class_Diagram
+
+class Order {}
+
+enum ORDER_STATUS {
+
+}
+
+@enduml
