@@ -9,6 +9,7 @@ enum ORDER_STATUS {
 }
 
 enum ORDER_DURATION {
+    NONE
     SHORT
     MEDIUM
     LONG
