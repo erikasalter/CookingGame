@@ -9,3 +9,16 @@
 - The player shall be able to change the wallpaper and flooring for each room.
 - The player shall be shown a list of available items to place in the restaurant, categorized by function and style
 - The player shall not be able to place items they are not able to purchase
+
+## Board
+
+The board should be minimum 4x4 grid, maximum 60x60 grid. Not all Squares must be used in the grid
+
+## Object Rules
+
+The Player should be able to sort through different objects in the UI, grouped as Decor, Seating, Tables/Counters, Craftable, etc.
+
+### Chairs
+
+- The Player, the Employees, and the Customers should all be able to sit at a chair
+- Chairs should be able to 'clip' to a table, and where it 'clips' should mark a spot on the table where the person can receive their meal / drink.
