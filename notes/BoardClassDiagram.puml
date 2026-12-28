@@ -54,27 +54,5 @@ Bar .. Order
 Object <|-- Bar: <<extends>>
 Appliances <|.. Bar: <<implements>>
 
-Enum MealStatus {
-    JUST_STARTED
-    MID_WAY
-    DONE
-}
-
-class Meal {
-    + status: STATUS
-}
-Object <|-- Meal: <<extends>>
-Placeable <|.. Meal: <<implements>>
-
-class Food {}
-Meal <|-- Food: <<extends>>
-
-class Drink {}
-Meal <|-- Drink: <<extends>>
-
-class Dessert {}
-Meal <|-- Dessert: <<extends>>
-
-
 
 @enduml

@@ -18,6 +18,7 @@ class Order {
     + id: Integer
     + status : ORDER_STATUS
     + duration: ORDER_DURATION
+    + meals: List<Meal>
 }
 Order --> "0..*" Meal
 
