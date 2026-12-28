@@ -21,8 +21,33 @@ Employee <|-- Chef: <<extends>>
 Employee <|-- Manager: <<extends>>
 Employee <|-- Janitor: <<extends>>
 
+ enum DURATION {
+    SHORT
+    MEDIUM
+    LONG
+}
+enum STATUS {
+    WAITING
+    PREPPING
+    COOKING
+    DONE
+    SERVED
+}
 
-abstract class Chef {}
+abstract class Order {
+    + status : STATUS
+    + duration: DURATION
+}
+
+Order <|-- Drink: <<extends>>
+Order <|-- Meal: <<extends>>
+Order <|-- Dessert: <<extends>>
+
+class Chef {
+    + PrepareFood() : Order
+    + UseWashroom()
+    - working : boolean
+}
 
 
 

@@ -63,7 +63,7 @@ These employees stay in the kitchen mostly. As they level-up their skill, they m
 
 *Note to self:* Ensure this extensible for many different types of Chef
 
-- Take orders
+- Receive meal orders
 - Prepare orders
 - Go to the washroom
 - Go to training
